@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CyberGuard PYMES – Ciberseguridad para Empresas</title>
+<meta name="description" content="CyberGuard PYMES S.L. – Protección digital profesional para pequeñas y medianas empresas españolas. Desde 149€/mes.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ── RESET & BASE ─────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg:     #0A0A0B;
+  --bg2:    #111113;
+  --bg3:    #18181C;
+  --border: rgba(255,255,255,0.07);
+  --red:    #C0392B;
+  --red2:   #E74C3C;
+  --red-glow: rgba(192,57,43,0.35);
+  --text:   #F0F0F0;
+  --muted:  #888899;
+  --card:   rgba(255,255,255,0.04);
+  --green:  #27AE60;
+  --font-h: 'Space Grotesk', sans-serif;
+  --font-b: 'Inter', sans-serif;
+  --nav-h:  68px;
+}
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--text); font-family: var(--font-b); line-height: 1.6; overflow-x: hidden; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+img { display: block; max-width: 100%; }
+section { padding: 100px 0; }
+.container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+.tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--red2); border: 1px solid rgba(192,57,43,0.4); border-radius: 3px; padding: 4px 12px; margin-bottom: 20px; }
+h2.section-title { font-family: var(--font-h); font-size: clamp(28px, 4vw, 44px); font-weight: 700; line-height: 1.15; margin-bottom: 16px; }
+h2.section-title span { color: var(--red2); }
+p.section-sub { font-size: 17px; color: var(--muted); max-width: 560px; line-height: 1.7; margin-bottom: 56px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-b); font-size: 14px; font-weight: 600; border-radius: 6px; padding: 12px 26px; cursor: pointer; transition: all .2s; border: none; }
+.btn-red { background: var(--red); color: #fff; box-shadow: 0 4px 24px var(--red-glow); }
+.btn-red:hover { background: var(--red2); transform: translateY(-1px); box-shadow: 0 8px 32px var(--red-glow); }
+.btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
+.btn-ghost:hover { border-color: rgba(255,255,255,0.2); background: rgba(255,255,255,0.04); }
+
+/* ── NOISE TEXTURE overlay ────────────────────────────────────── */
+body::before { content: ''; position: fixed; inset: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E"); pointer-events: none; z-index: 9999; opacity: .5; }
+
+/* ── CURSOR ───────────────────────────────────────────────────── */
+.cursor { position: fixed; width: 10px; height: 10px; background: var(--red2); border-radius: 50%; pointer-events: none; z-index: 99999; transform: translate(-50%,-50%); transition: transform .1s; mix-blend-mode: screen; }
+.cursor-ring { position: fixed; width: 36px; height: 36px; border: 1px solid rgba(231,76,60,0.5); border-radius: 50%; pointer-events: none; z-index: 99998; transform: translate(-50%,-50%); transition: width .3s, height .3s, border-color .3s; }
+
+/* ── NAV ──────────────────────────────────────────────────────── */
+.nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; height: var(--nav-h); background: rgba(10,10,11,0.85); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); display: flex; align-items: center; transition: background .3s; }
+.nav.scrolled { background: rgba(10,10,11,0.98); }
+.nav-inner { display: flex; align-items: center; justify-content: space-between; width: 100%; max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+.logo { display: flex; align-items: center; gap: 10px; font-family: var(--font-h); font-weight: 700; font-size: 18px; }
+.logo-icon { width: 34px; height: 34px; background: var(--red); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+.logo span { color: var(--red2); }
+.nav-links { display: flex; align-items: center; gap: 8px; }
+.nav-link { font-size: 14px; font-weight: 500; color: var(--muted); padding: 8px 14px; border-radius: 6px; transition: all .2s; cursor: pointer; }
+.nav-link:hover, .nav-link.active { color: var(--text); background: rgba(255,255,255,0.06); }
+.nav-link.active { color: var(--red2); }
+.nav-cta { margin-left: 8px; }
+.mobile-toggle { display: none; background: none; border: none; color: var(--text); font-size: 22px; cursor: pointer; padding: 6px; }
+.nav-mobile { display: none; position: fixed; top: var(--nav-h); left: 0; right: 0; background: rgba(10,10,11,0.98); border-bottom: 1px solid var(--border); padding: 16px 24px 24px; z-index: 999; }
+.nav-mobile.open { display: block; }
+.nav-mobile a { display: block; padding: 12px 0; font-size: 16px; color: var(--muted); border-bottom: 1px solid var(--border); transition: color .2s; }
+.nav-mobile a:hover { color: var(--text); }
+
+/* ── HERO ─────────────────────────────────────────────────────── */
+#hero { min-height: 100vh; display: flex; align-items: center; position: relative; overflow: hidden; padding: 0; }
+.hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 60% at 60% 40%, rgba(192,57,43,0.12) 0%, transparent 70%); }
+.hero-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px); background-size: 60px 60px; mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%); }
+.hero-inner { position: relative; z-index: 2; padding-top: var(--nav-h); display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; min-height: 100vh; }
+.hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(192,57,43,0.1); border: 1px solid rgba(192,57,43,0.3); border-radius: 100px; padding: 6px 16px 6px 8px; font-size: 12px; font-weight: 600; color: var(--red2); margin-bottom: 28px; }
+.hero-badge-dot { width: 6px; height: 6px; background: var(--red2); border-radius: 50%; animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(1.4)} }
+.hero-title { font-family: var(--font-h); font-size: clamp(36px,5vw,64px); font-weight: 800; line-height: 1.1; margin-bottom: 24px; }
+.hero-title .accent { color: var(--red2); position: relative; display: inline-block; }
+.hero-title .accent::after { content: ''; position: absolute; bottom: -4px; left: 0; right: 0; height: 3px; background: var(--red); border-radius: 2px; transform: scaleX(0); animation: lineIn 1s .8s forwards; }
+@keyframes lineIn { to { transform: scaleX(1); } }
+.hero-desc { font-size: 18px; color: var(--muted); max-width: 460px; margin-bottom: 40px; line-height: 1.75; }
+.hero-btns { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 56px; }
+.hero-stats { display: flex; gap: 40px; }
+.hs { display: flex; flex-direction: column; }
+.hs strong { font-family: var(--font-h); font-size: 28px; font-weight: 800; color: var(--text); }
+.hs span { font-size: 12px; color: var(--muted); }
+.hero-visual { position: relative; }
+.terminal { background: var(--bg2); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; box-shadow: 0 40px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.04); }
+.terminal-bar { background: var(--bg3); padding: 14px 18px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--border); }
+.dot { width: 12px; height: 12px; border-radius: 50%; }
+.dot.red{background:#FF5F57;} .dot.yellow{background:#FFBD2E;} .dot.green{background:#28CA41;}
+.terminal-title { font-size: 12px; color: var(--muted); margin: 0 auto; font-family: 'Space Grotesk', monospace; }
+.terminal-body { padding: 24px; font-family: 'Space Grotesk', monospace; font-size: 13px; line-height: 1.9; }
+.t-line { display: flex; gap: 12px; opacity: 0; animation: fadeUp .4s forwards; }
+.t-prompt { color: var(--red); }
+.t-cmd { color: #7ECFFF; }
+.t-out { color: var(--muted); }
+.t-ok { color: var(--green); }
+.t-warn { color: #F39C12; }
+.t-blink { display: inline-block; animation: blink 1s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+@keyframes fadeUp { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:none} }
+
+/* ── TICKER ───────────────────────────────────────────────────── */
+.ticker { background: var(--red); padding: 10px 0; overflow: hidden; white-space: nowrap; }
+.ticker-track { display: inline-flex; gap: 64px; animation: ticker 25s linear infinite; }
+.ticker-item { font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,0.9); }
+.ticker-sep { color: rgba(255,255,255,0.4); }
+@keyframes ticker { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+/* ── ABOUT ────────────────────────────────────────────────────── */
+#sobre { background: var(--bg); }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.about-img { position: relative; }
+.about-card { background: var(--bg3); border: 1px solid var(--border); border-radius: 16px; padding: 32px; }
+.about-card-header { display: flex; align-items: center; gap: 14px; margin-bottom: 24px; }
+.about-icon { width: 48px; height: 48px; background: rgba(192,57,43,0.12); border: 1px solid rgba(192,57,43,0.25); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+.about-card h3 { font-family: var(--font-h); font-size: 18px; font-weight: 700; }
+.about-card p { color: var(--muted); font-size: 14px; line-height: 1.7; }
+.about-stack { display: flex; flex-direction: column; gap: 16px; }
+.stat-row { display: flex; align-items: center; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--border); }
+.stat-row:last-child { border: none; }
+.stat-num { font-family: var(--font-h); font-size: 36px; font-weight: 800; color: var(--red2); min-width: 80px; }
+.stat-info strong { display: block; font-size: 15px; font-weight: 600; }
+.stat-info span { font-size: 13px; color: var(--muted); }
+.about-float { position: absolute; bottom: -20px; right: -20px; background: var(--red); color: #fff; border-radius: 12px; padding: 16px 20px; font-family: var(--font-h); font-size: 13px; font-weight: 700; box-shadow: 0 20px 40px var(--red-glow); }
+.about-float span { font-size: 22px; display: block; margin-bottom: 4px; }
+
+/* ── SERVICES ─────────────────────────────────────────────────── */
+#servicios { background: var(--bg2); }
+.services-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 56px; flex-wrap: wrap; gap: 24px; }
+.services-header p.section-sub { margin-bottom: 0; }
+.services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+@media(max-width:900px){ .services-grid{grid-template-columns:1fr 1fr;} }
+@media(max-width:560px){ .services-grid{grid-template-columns:1fr;} }
+.svc-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 28px; transition: all .3s; position: relative; overflow: hidden; cursor: pointer; }
+.svc-card::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(192,57,43,0.08) 0%, transparent 60%); opacity: 0; transition: opacity .3s; border-radius: 14px; }
+.svc-card:hover { border-color: rgba(192,57,43,0.35); transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
+.svc-card:hover::before { opacity: 1; }
+.svc-icon { font-size: 32px; margin-bottom: 18px; }
+.svc-card h3 { font-family: var(--font-h); font-size: 17px; font-weight: 700; margin-bottom: 10px; }
+.svc-card p { font-size: 14px; color: var(--muted); line-height: 1.7; margin-bottom: 20px; }
+.svc-tag { display: inline-block; font-size: 11px; font-weight: 700; color: var(--red2); background: rgba(192,57,43,0.1); border-radius: 4px; padding: 3px 10px; }
+.svc-card.featured { background: rgba(192,57,43,0.06); border-color: rgba(192,57,43,0.3); grid-row: span 2; }
+.svc-card.featured h3 { font-size: 20px; }
+.svc-card.featured p { font-size: 15px; }
+
+/* ── PLANES ───────────────────────────────────────────────────── */
+#planes { background: var(--bg); }
+.plans-toggle { display: flex; align-items: center; gap: 16px; justify-content: center; margin-bottom: 56px; font-size: 14px; font-weight: 500; }
+.toggle-sw { width: 52px; height: 28px; background: var(--bg3); border: 1px solid var(--border); border-radius: 100px; cursor: pointer; position: relative; transition: background .3s; }
+.toggle-sw.on { background: var(--red); border-color: var(--red); }
+.toggle-knob { width: 20px; height: 20px; background: #fff; border-radius: 50%; position: absolute; top: 3px; left: 4px; transition: left .3s; }
+.toggle-sw.on .toggle-knob { left: 28px; }
+.save-badge { background: rgba(39,174,96,0.15); color: var(--green); border: 1px solid rgba(39,174,96,0.3); border-radius: 20px; font-size: 11px; font-weight: 700; padding: 3px 10px; }
+.plans-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+@media(max-width:900px){ .plans-grid{grid-template-columns:1fr;max-width:400px;margin:0 auto;} }
+.plan-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 16px; padding: 32px; transition: all .3s; position: relative; }
+.plan-card:hover { transform: translateY(-4px); }
+.plan-card.pop { border-color: rgba(192,57,43,0.5); background: rgba(192,57,43,0.04); }
+.plan-card.pop::after { content: 'MÁS POPULAR'; position: absolute; top: -1px; left: 50%; transform: translateX(-50%); background: var(--red); color: #fff; font-size: 10px; font-weight: 800; letter-spacing: 1.5px; padding: 5px 16px; border-radius: 0 0 8px 8px; }
+.plan-name { font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+.plan-price { font-family: var(--font-h); font-size: 52px; font-weight: 800; line-height: 1; margin-bottom: 6px; }
+.plan-price small { font-size: 18px; font-weight: 400; color: var(--muted); }
+.plan-period { font-size: 13px; color: var(--muted); margin-bottom: 28px; }
+.plan-features { display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
+.pf { font-size: 14px; color: var(--muted); display: flex; align-items: flex-start; gap: 10px; }
+.pf::before { content: '✓'; color: var(--green); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+.pf.no { color: rgba(255,255,255,0.2); }
+.pf.no::before { content: '–'; color: rgba(255,255,255,0.15); }
+.plan-btn { width: 100%; padding: 13px; border-radius: 8px; border: 1px solid var(--border); background: transparent; color: var(--text); font-size: 14px; font-weight: 600; cursor: pointer; transition: all .2s; font-family: var(--font-b); }
+.plan-btn:hover, .pop .plan-btn { background: var(--red); border-color: var(--red); color: #fff; }
+.plan-btn:hover { transform: none; }
+
+/* ── STATS ────────────────────────────────────────────────────── */
+.stats-band { background: var(--bg3); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 56px 0; }
+.stats-band-inner { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; text-align: center; }
+@media(max-width:700px){ .stats-band-inner{grid-template-columns:1fr 1fr;} }
+.sb-num { font-family: var(--font-h); font-size: 44px; font-weight: 800; color: var(--red2); }
+.sb-label { font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+/* ── PROCESO ──────────────────────────────────────────────────── */
+#proceso { background: var(--bg2); }
+.process-list { display: flex; flex-direction: column; gap: 0; max-width: 700px; }
+.proc-item { display: grid; grid-template-columns: 56px 1fr; gap: 24px; padding-bottom: 40px; position: relative; }
+.proc-item:not(:last-child)::before { content: ''; position: absolute; left: 27px; top: 56px; bottom: 0; width: 2px; background: linear-gradient(to bottom, rgba(192,57,43,0.5), transparent); }
+.proc-num { width: 56px; height: 56px; border: 2px solid rgba(192,57,43,0.4); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-family: var(--font-h); font-size: 18px; font-weight: 800; color: var(--red2); flex-shrink: 0; background: rgba(192,57,43,0.06); }
+.proc-body h3 { font-family: var(--font-h); font-size: 18px; font-weight: 700; margin-bottom: 8px; padding-top: 12px; }
+.proc-body p { font-size: 14px; color: var(--muted); line-height: 1.7; }
+
+/* ── EQUIPO ───────────────────────────────────────────────────── */
+#equipo { background: var(--bg); }
+.team-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 800px; }
+.team-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 16px; padding: 32px; display: flex; gap: 24px; align-items: flex-start; transition: all .3s; }
+.team-card:hover { border-color: rgba(192,57,43,0.3); transform: translateY(-3px); }
+.team-avatar { width: 72px; height: 72px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 30px; flex-shrink: 0; border: 2px solid rgba(192,57,43,0.3); background: rgba(192,57,43,0.08); }
+.team-info h3 { font-family: var(--font-h); font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+.team-role { font-size: 12px; font-weight: 700; color: var(--red2); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 10px; }
+.team-info p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+.team-cert { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.cert { font-size: 10px; font-weight: 700; color: var(--muted); border: 1px solid var(--border); border-radius: 4px; padding: 2px 8px; }
+
+/* ── SECURITY PULSE ───────────────────────────────────────────── */
+#demo { background: var(--bg3); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.demo-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+.threat-feed { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+.tf-header { background: var(--bg2); padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); font-size: 13px; font-weight: 600; }
+.live-dot { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; color: var(--red2); }
+.live-dot::before { content: ''; width: 6px; height: 6px; background: var(--red2); border-radius: 50%; animation: pulse 1.5s infinite; }
+.tf-list { padding: 0; max-height: 280px; overflow-y: auto; }
+.tf-item { display: flex; align-items: center; gap: 14px; padding: 13px 20px; border-bottom: 1px solid var(--border); font-size: 13px; animation: slideIn .4s ease; }
+.tf-item:last-child { border: none; }
+@keyframes slideIn { from{opacity:0;transform:translateX(-10px)} to{opacity:1;transform:none} }
+.tf-sev { font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 3px; text-transform: uppercase; min-width: 48px; text-align: center; }
+.sev-hi { background: rgba(231,76,60,0.15); color: #E74C3C; }
+.sev-md { background: rgba(243,156,18,0.15); color: #F39C12; }
+.sev-lo { background: rgba(39,174,96,0.15); color: #27AE60; }
+.tf-name { flex: 1; }
+.tf-time { font-size: 11px; color: var(--muted); white-space: nowrap; }
+
+/* ── CONTACTO ─────────────────────────────────────────────────── */
+#contacto { background: var(--bg); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 80px; align-items: start; }
+.contact-info { display: flex; flex-direction: column; gap: 28px; }
+.ci-item { display: flex; align-items: flex-start; gap: 16px; }
+.ci-icon { width: 44px; height: 44px; background: rgba(192,57,43,0.1); border: 1px solid rgba(192,57,43,0.2); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+.ci-item h4 { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+.ci-item p, .ci-item a { font-size: 14px; color: var(--muted); transition: color .2s; }
+.ci-item a:hover { color: var(--red2); }
+.contact-form { background: var(--bg2); border: 1px solid var(--border); border-radius: 16px; padding: 36px; }
+.form-group { margin-bottom: 20px; }
+.form-group label { display: block; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 8px; }
+.form-group input, .form-group select, .form-group textarea { width: 100%; background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 8px; padding: 12px 16px; color: var(--text); font-size: 14px; font-family: var(--font-b); outline: none; transition: border .2s; resize: none; }
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: rgba(192,57,43,0.5); background: rgba(192,57,43,0.03); }
+.form-group select option { background: #111113; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-msg { display: none; background: rgba(39,174,96,0.1); border: 1px solid rgba(39,174,96,0.3); border-radius: 8px; padding: 14px 18px; font-size: 14px; color: var(--green); margin-top: 16px; text-align: center; }
+
+/* ── DAFO SECTION ─────────────────────────────────────────────── */
+#dafo { background: var(--bg2); }
+.dafo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.dafo-cell { border-radius: 14px; padding: 28px; }
+.dafo-cell h3 { font-family: var(--font-h); font-size: 14px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 16px; }
+.dafo-cell ul { display: flex; flex-direction: column; gap: 8px; }
+.dafo-cell li { font-size: 13px; color: var(--muted); display: flex; gap: 8px; align-items: flex-start; line-height: 1.5; }
+.dafo-cell li::before { content: '→'; flex-shrink: 0; }
+.dc-f { background: rgba(192,57,43,0.07); border: 1px solid rgba(192,57,43,0.2); }
+.dc-f h3, .dc-f li::before { color: var(--red2); }
+.dc-d { background: rgba(255,255,255,0.02); border: 1px solid var(--border); }
+.dc-d h3, .dc-d li::before { color: var(--muted); }
+.dc-o { background: rgba(39,174,96,0.05); border: 1px solid rgba(39,174,96,0.2); }
+.dc-o h3, .dc-o li::before { color: var(--green); }
+.dc-a { background: rgba(243,156,18,0.05); border: 1px solid rgba(243,156,18,0.2); }
+.dc-a h3, .dc-a li::before { color: #F39C12; }
+
+/* ── SCROLL PROGRESS ──────────────────────────────────────────── */
+.scroll-prog { position: fixed; top: 0; left: 0; height: 3px; background: linear-gradient(90deg, var(--red), var(--red2)); z-index: 10001; width: 0%; transition: width .1s linear; }
+
+/* ── TOAST ────────────────────────────────────────────────────── */
+.toast { position: fixed; bottom: 32px; right: 32px; background: var(--bg3); border: 1px solid rgba(192,57,43,0.4); border-radius: 10px; padding: 16px 22px; font-size: 14px; z-index: 9000; transform: translateX(120%); transition: transform .4s cubic-bezier(0.175,0.885,0.32,1.275); max-width: 340px; box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+.toast.show { transform: translateX(0); }
+.toast strong { display: block; margin-bottom: 3px; color: var(--red2); }
+
+/* ── FOOTER ───────────────────────────────────────────────────── */
+footer { background: var(--bg2); border-top: 1px solid var(--border); padding: 60px 0 32px; }
+.footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+@media(max-width:800px){ .footer-top{grid-template-columns:1fr 1fr;} }
+.footer-brand p { font-size: 13px; color: var(--muted); line-height: 1.7; max-width: 260px; margin-top: 14px; }
+.footer-col h4 { font-size: 13px; font-weight: 700; margin-bottom: 16px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); }
+.footer-col li, .footer-col a { font-size: 13px; color: var(--muted); margin-bottom: 10px; display: block; cursor: pointer; transition: color .2s; }
+.footer-col a:hover, .footer-col li:hover { color: var(--text); }
+.footer-bottom { border-top: 1px solid var(--border); padding-top: 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; font-size: 12px; color: var(--muted); }
+.footer-badges { display: flex; gap: 12px; }
+.fb { font-size: 11px; font-weight: 700; color: var(--muted); border: 1px solid var(--border); border-radius: 4px; padding: 3px 8px; }
+.social-row { display: flex; gap: 12px; margin-top: 16px; }
+.soc-btn { width: 38px; height: 38px; background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; cursor: pointer; transition: all .2s; color: var(--muted); }
+.soc-btn:hover { border-color: rgba(192,57,43,0.4); color: var(--red2); }
+
+/* ── RESPONSIVE ───────────────────────────────────────────────── */
+@media(max-width:960px){
+  .hero-inner { grid-template-columns: 1fr; gap: 48px; padding-bottom: 60px; }
+  .hero-visual { display: none; }
+  .about-grid, .demo-inner, .contact-grid { grid-template-columns: 1fr; }
+  .team-grid { grid-template-columns: 1fr; }
+  .dafo-grid { grid-template-columns: 1fr; }
+}
+@media(max-width:700px){
+  .nav-links { display: none; }
+  .mobile-toggle { display: block; }
+  section { padding: 70px 0; }
+}
+.fade-in { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+.fade-in.visible { opacity: 1; transform: none; }
+</style>
+</head>
+
+<body>
+
+<!-- ── PROGRESS BAR ─────────────────────────────────────────────── -->
+<div class="scroll-prog" id="scrollProg"></div>
+
+<!-- ── CURSOR ──────────────────────────────────────────────────── -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- ── TOAST ───────────────────────────────────────────────────── -->
+<div class="toast" id="toast">
+  <strong id="toastTitle">Mensaje enviado ✓</strong>
+  <span id="toastMsg">Nos pondremos en contacto en menos de 24 horas.</span>
+</div>
+
+<!-- ── NAV ─────────────────────────────────────────────────────── -->
+<nav class="nav" id="mainNav">
+  <div class="nav-inner">
+    <div class="logo">
+      <div class="logo-icon">🛡</div>
+      CyberGuard <span>PYMES</span>
+    </div>
+    <div class="nav-links">
+      <span class="nav-link active" data-section="hero">Inicio</span>
+      <span class="nav-link" data-section="sobre">Nosotros</span>
+      <span class="nav-link" data-section="servicios">Servicios</span>
+      <span class="nav-link" data-section="planes">Planes</span>
+      <span class="nav-link" data-section="equipo">Equipo</span>
+      <span class="nav-link" data-section="dafo">Empresa</span>
+      <span class="nav-link" data-section="contacto">Contacto</span>
+      <a class="btn btn-red nav-cta" href="#contacto">Hablar con un experto</a>
+    </div>
+    <button class="mobile-toggle" id="mobileToggle">☰</button>
+  </div>
+</nav>
+
+<!-- mobile nav -->
+<div class="nav-mobile" id="navMobile">
+  <a data-section="hero" onclick="navGo('hero')">Inicio</a>
+  <a data-section="sobre" onclick="navGo('sobre')">Nosotros</a>
+  <a data-section="servicios" onclick="navGo('servicios')">Servicios</a>
+  <a data-section="planes" onclick="navGo('planes')">Planes</a>
+  <a data-section="equipo" onclick="navGo('equipo')">Equipo</a>
+  <a data-section="dafo" onclick="navGo('dafo')">Empresa</a>
+  <a data-section="contacto" onclick="navGo('contacto')">Contacto</a>
+</div>
+
+<!-- ── HERO ─────────────────────────────────────────────────────── -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="hero-badge-dot"></span>
+          Disponible para nuevos clientes en Madrid
+        </div>
+        <h1 class="hero-title">
+          Tu empresa,<br>
+          <span class="accent" id="typedText"></span>
+        </h1>
+        <p class="hero-desc">
+          Somos el departamento de ciberseguridad que tu empresa no puede permitirse tener internamente. Protección profesional, desde 149&nbsp;€/mes.
+        </p>
+        <div class="hero-btns">
+          <a class="btn btn-red" href="#planes">Ver nuestros planes →</a>
+          <a class="btn btn-ghost" href="#demo">Ver demostración</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hs"><strong id="cntClients">0</strong><span>Clientes protegidos</span></div>
+          <div class="hs"><strong id="cntBlocked">0</strong><span>Amenazas bloqueadas</span></div>
+          <div class="hs"><strong>24/7</strong><span>Monitorización</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="terminal">
+          <div class="terminal-bar">
+            <div class="dot red"></div>
+            <div class="dot yellow"></div>
+            <div class="dot green"></div>
+            <div class="terminal-title">cyberguard-soc@monitor:~</div>
+          </div>
+          <div class="terminal-body" id="terminalBody">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TICKER ────────────────────────────────────────────────────── -->
+<div class="ticker">
+  <div class="ticker-track" id="tickerTrack">
+    <span class="ticker-item">🛡 PROTECCIÓN 24/7</span><span class="ticker-sep">·</span>
+    <span class="ticker-item">ISO 27001</span><span class="ticker-sep">·</span>
+    <span class="ticker-item">RGPD COMPLIANT</span><span class="ticker-sep">·</span>
+    <span class="ticker-item">NIS2 READY</span><span class="ticker-sep">·</span>
+    <span class="ticker-item">MADRID · ESPAÑA</span><span class="ticker-sep">·</span>
+    <span class="ticker-item">PENTESTING CERTIFICADO</span><span class="ticker-sep">·</span>
+    <span class="ticker-item">RESPUESTA &lt; 2H</span><span class="ticker-sep">·</span>
+    <span class="ticker-item">SOC OPERATIVO</span><span class="ticker-sep">·</span>
+    <span class="ticker-item">🛡 PROTECCIÓN 24/7</span><span class="ticker-sep">·</span>
+    <span class="ticker-item">ISO 27001</span><span class="ticker-sep">·</span>
+    <span class="ticker-item">RGPD COMPLIANT</span><span class="ticker-sep">·</span>
+    <span class="ticker-item">NIS2 READY</span><span class="ticker-sep">·</span>
+    <span class="ticker-item">MADRID · ESPAÑA</span><span class="ticker-sep">·</span>
+    <span class="ticker-item">PENTESTING CERTIFICADO</span><span class="ticker-sep">·</span>
+    <span class="ticker-item">RESPUESTA &lt; 2H</span><span class="ticker-sep">·</span>
+    <span class="ticker-item">SOC OPERATIVO</span><span class="ticker-sep">·</span>
+  </div>
+</div>
+
+<!-- ── STATS BAND ─────────────────────────────────────────────── -->
+<div class="stats-band">
+  <div class="container">
+    <div class="stats-band-inner">
+      <div class="fade-in"><div class="sb-num" data-target="83000">0</div><div class="sb-label">Incidentes en España (2023)</div></div>
+      <div class="fade-in"><div class="sb-num" data-target="65">0</div><div class="sb-label">% de ataques a PYMES</div></div>
+      <div class="fade-in"><div class="sb-num" data-target="35000">0</div><div class="sb-label">€ Coste medio por ataque</div></div>
+      <div class="fade-in"><div class="sb-num" data-target="72">0</div><div class="sb-label">% PYMES sin responsable IT</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── SOBRE ─────────────────────────────────────────────────────── -->
+<section id="sobre">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img">
+        <div class="about-card" style="margin-bottom:16px">
+          <div class="about-card-header">
+            <div class="about-icon">🎯</div>
+            <div>
+              <h3>Misión</h3>
+            </div>
+          </div>
+          <p>Proteger el activo más valioso de las PYMES — su información — mediante servicios de ciberseguridad accesibles, profesionales y sin tecnicismos innecesarios.</p>
+        </div>
+        <div class="about-card">
+          <div class="about-card-header">
+            <div class="about-icon">🔭</div>
+            <div><h3>Visión</h3></div>
+          </div>
+          <p>Ser el referente en ciberseguridad para PYMES en España antes de 2028, con presencia nacional y un equipo de más de 15 especialistas.</p>
+        </div>
+      </div>
+      <div>
+        <span class="tag">Sobre nosotros</span>
+        <h2 class="section-title">No somos una empresa de <span>software</span>. Somos vuestro equipo.</h2>
+        <p class="section-sub">Trabajamos como si fuéramos el departamento de ciberseguridad interno de tu empresa. Sin contratos confusos, sin letra pequeña.</p>
+        <div class="about-stack">
+          <div class="stat-row fade-in">
+            <div class="stat-num">S.L.</div>
+            <div class="stat-info"><strong>Forma jurídica</strong><span>Sociedad de Responsabilidad Limitada constituida en Madrid</span></div>
+          </div>
+          <div class="stat-row fade-in">
+            <div class="stat-num">149€</div>
+            <div class="stat-info"><strong>Desde 149 €/mes</strong><span>Sin costes ocultos ni permanencia mínima</span></div>
+          </div>
+          <div class="stat-row fade-in">
+            <div class="stat-num">24/7</div>
+            <div class="stat-info"><strong>Monitorización continua</strong><span>Respuesta ante incidentes en menos de 2 horas (plan Premium)</span></div>
+          </div>
+          <div class="stat-row fade-in">
+            <div class="stat-num">GRATIS</div>
+            <div class="stat-info"><strong>Auditoría inicial sin coste</strong><span>Analizamos tu empresa y te decimos exactamente qué riesgo tienes</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SERVICIOS ──────────────────────────────────────────────────── -->
+<section id="servicios">
+  <div class="container">
+    <div class="services-header">
+      <div>
+        <span class="tag">Servicios</span>
+        <h2 class="section-title">Todo lo que necesitas,<br><span>en un solo partner</span></h2>
+      </div>
+      <p class="section-sub">Servicios técnicos gestionados por especialistas certificados. Sin equipos internos, sin complicaciones.</p>
+    </div>
+    <div class="services-grid">
+      <div class="svc-card featured fade-in">
+        <div class="svc-icon">🔍</div>
+        <h3>Auditoría y Pentesting</h3>
+        <p>Encontramos tus vulnerabilidades antes que los atacantes. Pruebas de intrusión certificadas CEH con informe técnico y ejecutivo completo. Disponible en todos los planes.</p>
+        <p style="font-size:13px;color:var(--muted);margin-top:12px">Incluye: análisis de red, vulnerabilidades web, ingeniería social simulada, informe de remediación priorizado.</p>
+        <div class="svc-tag">Incluido en Premium</div>
+      </div>
+      <div class="svc-card fade-in">
+        <div class="svc-icon">🛡</div>
+        <h3>Antivirus Gestionado</h3>
+        <p>ESET PROTECT Cloud gestionado centralmente. Actualizaciones automáticas, alertas en tiempo real y resolución remota de incidencias.</p>
+        <div class="svc-tag">Todos los planes</div>
+      </div>
+      <div class="svc-card fade-in">
+        <div class="svc-icon">🔥</div>
+        <h3>Firewall Gestionado</h3>
+        <p>Configuración y mantenimiento de tu firewall perimetral. Reglas personalizadas para tu sector, con revisión mensual y alertas proactivas.</p>
+        <div class="svc-tag">Estándar + Premium</div>
+      </div>
+      <div class="svc-card fade-in">
+        <div class="svc-icon">💾</div>
+        <h3>Backup Automatizado</h3>
+        <p>Copias de seguridad diarias con regla 3-2-1. Verificación de integridad y pruebas de restauración mensuales. Garantía de recuperación total.</p>
+        <div class="svc-tag">Todos los planes</div>
+      </div>
+      <div class="svc-card fade-in">
+        <div class="svc-icon">🎓</div>
+        <h3>Formación del Equipo</h3>
+        <p>Simulaciones de phishing, talleres de concienciación y cursos interactivos para que tus empleados sean el primer escudo de tu empresa.</p>
+        <div class="svc-tag">Estándar + Premium</div>
+      </div>
+      <div class="svc-card fade-in">
+        <div class="svc-icon">📊</div>
+        <h3>SIEM & Monitorización</h3>
+        <p>Centro de Operaciones de Seguridad en tiempo real. Detección de anomalías con IA, correlación de eventos y respuesta automatizada a amenazas.</p>
+        <div class="svc-tag">Solo Premium</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PLANES ──────────────────────────────────────────────────────── -->
+<section id="planes">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:0">
+      <span class="tag">Precios</span>
+      <h2 class="section-title" style="text-align:center">Elige el plan que mejor se adapte<br><span>a tu empresa</span></h2>
+      <p class="section-sub" style="margin:0 auto 40px;text-align:center">Todos los planes incluyen auditoría inicial gratuita. Sin permanencia mínima. Cancela cuando quieras.</p>
+    </div>
+    <div class="plans-toggle">
+      <span>Mensual</span>
+      <div class="toggle-sw" id="billingToggle" onclick="toggleBilling()"><div class="toggle-knob"></div></div>
+      <span>Anual</span>
+      <span class="save-badge" id="saveBadge" style="display:none">Ahorra un 10%</span>
+    </div>
+    <div class="plans-grid">
+      <div class="plan-card fade-in">
+        <div class="plan-name">Básico</div>
+        <div class="plan-price" id="price-basico">149€<small>/mes</small></div>
+        <div class="plan-period" id="period-basico">Facturación mensual · Sin permanencia</div>
+        <div class="plan-features">
+          <div class="pf">Auditoría inicial gratuita</div>
+          <div class="pf">Antivirus gestionado (hasta 10 dispositivos)</div>
+          <div class="pf">Backup automatizado mensual</div>
+          <div class="pf">Informe mensual básico</div>
+          <div class="pf">Soporte 8h/5d · SLA &lt; 8 horas</div>
+          <div class="pf no">Firewall gestionado</div>
+          <div class="pf no">VPN corporativa</div>
+          <div class="pf no">SIEM 24/7</div>
+        </div>
+        <button class="plan-btn" onclick="selectPlan('Básico', 149)">Contratar básico</button>
+      </div>
+      <div class="plan-card pop fade-in">
+        <div class="plan-name">Estándar</div>
+        <div class="plan-price" id="price-estandar">299€<small>/mes</small></div>
+        <div class="plan-period" id="period-estandar">Facturación mensual · Sin permanencia</div>
+        <div class="plan-features">
+          <div class="pf">Todo lo del plan Básico</div>
+          <div class="pf">Firewall gestionado y VPN</div>
+          <div class="pf">Hasta 25 dispositivos</div>
+          <div class="pf">Formación trimestral empleados</div>
+          <div class="pf">Soporte 12h/5d · SLA &lt; 4 horas</div>
+          <div class="pf">Informe mensual detallado</div>
+          <div class="pf no">SIEM en tiempo real</div>
+          <div class="pf no">Pentesting anual</div>
+        </div>
+        <button class="plan-btn" onclick="selectPlan('Estándar', 299)">Contratar estándar</button>
+      </div>
+      <div class="plan-card fade-in">
+        <div class="plan-name">Premium</div>
+        <div class="plan-price" id="price-premium">499€<small>/mes</small></div>
+        <div class="plan-period" id="period-premium">Facturación mensual · Sin permanencia</div>
+        <div class="plan-features">
+          <div class="pf">Todo lo del plan Estándar</div>
+          <div class="pf">SIEM 24/7 con IA</div>
+          <div class="pf">Pentesting anual certificado</div>
+          <div class="pf">Respuesta a incidentes 24/7</div>
+          <div class="pf">Soporte 24/7 · SLA &lt; 2 horas</div>
+          <div class="pf">Hasta 75 dispositivos</div>
+          <div class="pf">Dashboard ejecutivo en tiempo real</div>
+          <div class="pf">Informe ejecutivo mensual</div>
+        </div>
+        <button class="plan-btn" onclick="selectPlan('Premium', 499)">Contratar premium</button>
+      </div>
+    </div>
+    <p style="text-align:center;font-size:13px;color:var(--muted);margin-top:28px">¿Más de 50 empleados? <a href="#contacto" style="color:var(--red2)">Consúltanos un plan a medida →</a></p>
+  </div>
+</section>
+
+<!-- ── DEMO / THREAT FEED ─────────────────────────────────────────── -->
+<section id="demo">
+  <div class="container">
+    <div class="demo-inner">
+      <div>
+        <span class="tag">Dashboard en vivo</span>
+        <h2 class="section-title">Siempre sabes lo que <span>está pasando</span></h2>
+        <p style="font-size:16px;color:var(--muted);line-height:1.7;margin-bottom:32px">Nuestros clientes de plan Premium tienen acceso a un panel de control en tiempo real con todas las amenazas detectadas, bloqueadas y analizadas.</p>
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div style="display:flex;align-items:center;gap:12px">
+            <div style="width:8px;height:8px;background:var(--red2);border-radius:50%;flex-shrink:0"></div>
+            <span style="font-size:14px;color:var(--muted)">Amenazas detectadas en tiempo real con clasificación por severidad</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px">
+            <div style="width:8px;height:8px;background:var(--green);border-radius:50%;flex-shrink:0"></div>
+            <span style="font-size:14px;color:var(--muted)">Respuesta automática y manual ante incidentes críticos</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px">
+            <div style="width:8px;height:8px;background:#F39C12;border-radius:50%;flex-shrink:0"></div>
+            <span style="font-size:14px;color:var(--muted)">Informe ejecutivo mensual sin tecnicismos</span>
+          </div>
+        </div>
+        <div style="margin-top:32px;background:rgba(39,174,96,0.07);border:1px solid rgba(39,174,96,0.2);border-radius:10px;padding:16px 20px;display:flex;align-items:center;gap:14px">
+          <span style="font-size:24px">✅</span>
+          <div>
+            <div style="font-size:14px;font-weight:600;color:var(--green);margin-bottom:2px">0 incidentes activos ahora mismo</div>
+            <div style="font-size:12px;color:var(--muted)">Todos los sistemas protegidos · Última actualización: hace 3 minutos</div>
+          </div>
+        </div>
+      </div>
+      <div class="threat-feed">
+        <div class="tf-header">
+          <span>Feed de amenazas</span>
+          <div class="live-dot">EN VIVO</div>
+        </div>
+        <div class="tf-list" id="threatFeed"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROCESO ────────────────────────────────────────────────────── -->
+<section id="proceso">
+  <div class="container" style="display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start">
+    <div>
+      <span class="tag">Cómo trabajamos</span>
+      <h2 class="section-title">En marcha en <span>menos de 5 días</span></h2>
+      <p class="section-sub">Sin instalaciones complejas ni formación técnica. Nos integramos con tu infraestructura existente.</p>
+      <a class="btn btn-red" href="#contacto" style="margin-top:8px">Empezar ahora →</a>
+    </div>
+    <div class="process-list">
+      <div class="proc-item fade-in">
+        <div class="proc-num">01</div>
+        <div class="proc-body">
+          <h3>Auditoría inicial gratuita</h3>
+          <p>Analizamos tu infraestructura, identificamos vulnerabilidades y te presentamos un informe claro con el nivel de riesgo real de tu empresa. Sin compromiso.</p>
+        </div>
+      </div>
+      <div class="proc-item fade-in">
+        <div class="proc-num">02</div>
+        <div class="proc-body">
+          <h3>Propuesta personalizada</h3>
+          <p>En función de tu tamaño, sector y necesidades, te recomendamos el plan más adecuado o diseñamos una solución a medida. Precio cerrado desde el principio.</p>
+        </div>
+      </div>
+      <div class="proc-item fade-in">
+        <div class="proc-num">03</div>
+        <div class="proc-body">
+          <h3>Implantación en 48 horas</h3>
+          <p>Nuestro equipo técnico configura todo de forma remota: antivirus, firewall, VPN, backup y monitorización. Sin interrumpir tu trabajo.</p>
+        </div>
+      </div>
+      <div class="proc-item fade-in">
+        <div class="proc-num">04</div>
+        <div class="proc-body">
+          <h3>Protección continua 24/7</h3>
+          <p>A partir de ese momento, velamos por tu seguridad sin que tengas que preocuparte. Informes mensuales, actualizaciones automáticas y soporte directo.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── EQUIPO ─────────────────────────────────────────────────────── -->
+<section id="equipo">
+  <div class="container">
+    <span class="tag">El equipo</span>
+    <h2 class="section-title">Personas reales,<br><span>responsabilidad total</span></h2>
+    <p class="section-sub">No somos una solución automática. Somos especialistas con nombre y apellidos que responden directamente ante ti.</p>
+    <div class="team-grid">
+      <div class="team-card fade-in">
+        <div class="team-avatar">👨‍💻</div>
+        <div class="team-info">
+          <h3>Fernando Segurado</h3>
+          <div class="team-role">CEO & Director Técnico</div>
+          <p>Especialista en ciberseguridad ofensiva y defensiva. Responsable de auditorías, pentesting y arquitectura de seguridad de todos los clientes.</p>
+          <div class="team-cert">
+            <span class="cert">CEH</span>
+            <span class="cert">OSCP</span>
+            <span class="cert">CompTIA Sec+</span>
+            <span class="cert">ISO 27001</span>
+          </div>
+        </div>
+      </div>
+      <div class="team-card fade-in">
+        <div class="team-avatar">👨‍💼</div>
+        <div class="team-info">
+          <h3>Fabrizio Populin</h3>
+          <div class="team-role">Codirector & Director Comercial</div>
+          <p>Especialista en relaciones con clientes y estrategia empresarial. Garantiza que cada cliente recibe exactamente lo que necesita.</p>
+          <div class="team-cert">
+            <span class="cert">RGPD DPO</span>
+            <span class="cert">NIS2</span>
+            <span class="cert">Customer Success</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── DAFO ───────────────────────────────────────────────────────── -->
+<section id="dafo">
+  <div class="container">
+    <span class="tag">Análisis DAFO</span>
+    <h2 class="section-title">Conocemos nuestras fortalezas<br><span>y trabajamos nuestras debilidades</span></h2>
+    <p class="section-sub">La transparencia es uno de nuestros valores. Por eso somos honestos sobre quiénes somos y a dónde vamos.</p>
+    <div class="dafo-grid">
+      <div class="dafo-cell dc-f fade-in">
+        <h3>Fortalezas</h3>
+        <ul>
+          <li>Especialización exclusiva en el segmento PYME</li>
+          <li>Precios competitivos y totalmente transparentes</li>
+          <li>Modelo de ingresos recurrente y predecible</li>
+          <li>Equipo técnico con certificaciones reales</li>
+          <li>Auditoría inicial gratuita como palanca de captación</li>
+        </ul>
+      </div>
+      <div class="dafo-cell dc-d fade-in">
+        <h3>Debilidades</h3>
+        <ul>
+          <li>Empresa de nueva creación, sin historial de clientes</li>
+          <li>Capital inicial limitado (15.000 €)</li>
+          <li>Equipo reducido en la fase inicial</li>
+          <li>Sin certificaciones corporativas el primer año</li>
+          <li>Dependencia de pocos clientes al inicio</li>
+        </ul>
+      </div>
+      <div class="dafo-cell dc-o fade-in">
+        <h3>Oportunidades</h3>
+        <ul>
+          <li>Mercado de ciberseguridad en España crece al +18,7%/año</li>
+          <li>Directiva NIS2 amplía las obligaciones legales</li>
+          <li>Kit Digital financia hasta 12.000 € del servicio</li>
+          <li>72% de las PYMES españolas sin responsable IT</li>
+          <li>Alta tasa de incidentes sin atención profesional</li>
+        </ul>
+      </div>
+      <div class="dafo-cell dc-a fade-in">
+        <h3>Amenazas</h3>
+        <ul>
+          <li>SaaS baratos y automatizados sin soporte humano</li>
+          <li>Grandes players apuntando al segmento PYME</li>
+          <li>Escasez de talento técnico en ciberseguridad</li>
+          <li>Ciclos de ventas largos en clientes conservadores</li>
+          <li>Baja cultura de ciberseguridad en muchas PYMES</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACTO ───────────────────────────────────────────────────── -->
+<section id="contacto">
+  <div class="container">
+    <div class="contact-grid">
+      <div>
+        <span class="tag">Contacto</span>
+        <h2 class="section-title">Hablemos sobre<br><span>tu seguridad</span></h2>
+        <p style="font-size:16px;color:var(--muted);line-height:1.7;margin-bottom:40px">La primera consulta es gratuita y sin compromiso. Te decimos exactamente qué riesgo tiene tu empresa en 24 horas.</p>
+        <div class="contact-info">
+          <div class="ci-item">
+            <div class="ci-icon">📞</div>
+            <div>
+              <h4>Teléfono</h4>
+              <a href="tel:+34910123456">+34 910 123 456</a>
+              <p style="margin-top:4px;font-size:12px">Lun–Vie: 9:00–19:00 · Guardia 24/7 para clientes</p>
+            </div>
+          </div>
+          <div class="ci-item">
+            <div class="ci-icon">✉️</div>
+            <div>
+              <h4>Email</h4>
+              <a href="mailto:hola@cyberguardpymes.es">hola@cyberguardpymes.es</a>
+              <p style="margin-top:4px;font-size:12px">Respondemos en menos de 24 horas</p>
+            </div>
+          </div>
+          <div class="ci-item">
+            <div class="ci-icon">📍</div>
+            <div>
+              <h4>Sede</h4>
+              <p>Calle Gran Vía, 1 – Madrid, España</p>
+              <p style="margin-top:4px;font-size:12px">Servicio remoto a toda España</p>
+            </div>
+          </div>
+          <div class="ci-item">
+            <div class="ci-icon">🔒</div>
+            <div>
+              <h4>Partner certificado</h4>
+              <p>Kit Digital · INCIBE · AEPD-RGPD</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form">
+        <h3 style="font-family:var(--font-h);font-size:20px;font-weight:700;margin-bottom:6px">Solicitar auditoría gratuita</h3>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:24px">Sin compromiso · Respuesta en &lt; 24 horas</p>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nombre *</label>
+            <input type="text" id="f-name" placeholder="Tu nombre">
+          </div>
+          <div class="form-group">
+            <label>Empresa *</label>
+            <input type="text" id="f-company" placeholder="Nombre de la empresa">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email corporativo *</label>
+          <input type="email" id="f-email" placeholder="nombre@empresa.com">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Teléfono</label>
+            <input type="tel" id="f-phone" placeholder="+34 600 000 000">
+          </div>
+          <div class="form-group">
+            <label>Nº de empleados *</label>
+            <select id="f-size">
+              <option value="">Selecciona</option>
+              <option>1-9 empleados</option>
+              <option>10-49 empleados</option>
+              <option>50-249 empleados</option>
+              <option>+250 empleados</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>¿Qué te preocupa?</label>
+          <textarea id="f-msg" rows="3" placeholder="Cuéntanos brevemente tu situación actual o tus dudas..."></textarea>
+        </div>
+        <button class="btn btn-red" style="width:100%;justify-content:center;font-size:15px;padding:14px" onclick="submitForm()">
+          Solicitar auditoría gratuita →
+        </button>
+        <div class="form-msg" id="formMsg">✅ ¡Solicitud recibida! Nos pondremos en contacto en menos de 24 horas.</div>
+        <p style="font-size:11px;color:var(--muted);margin-top:14px;text-align:center">🔒 Tus datos están protegidos según el RGPD. No compartimos información con terceros.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────────────────────────── -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo">
+          <div class="logo-icon">🛡</div>
+          CyberGuard <span style="color:var(--red2)">PYMES</span>
+        </div>
+        <p>Ciberseguridad profesional para empresas españolas. Porque proteger tu negocio no debería ser un lujo.</p>
+        <div class="social-row">
+          <div class="soc-btn" title="LinkedIn" onclick="toast('LinkedIn','Próximamente disponible ☝️')">in</div>
+          <div class="soc-btn" title="Twitter" onclick="toast('Twitter','Próximamente disponible ☝️')">𝕏</div>
+          <div class="soc-btn" title="Email" onclick="toast('Email','hola@cyberguardpymes.es')">✉</div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Servicios</h4>
+        <ul>
+          <li onclick="scrollToSect('servicios')">Auditoría & Pentesting</li>
+          <li onclick="scrollToSect('servicios')">Antivirus Gestionado</li>
+          <li onclick="scrollToSect('servicios')">Firewall & VPN</li>
+          <li onclick="scrollToSect('servicios')">Backup Automatizado</li>
+          <li onclick="scrollToSect('servicios')">SIEM 24/7</li>
+          <li onclick="scrollToSect('servicios')">Formación del Equipo</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Empresa</h4>
+        <ul>
+          <li onclick="scrollToSect('sobre')">Sobre nosotros</li>
+          <li onclick="scrollToSect('equipo')">El equipo</li>
+          <li onclick="scrollToSect('dafo')">Análisis DAFO</li>
+          <li onclick="scrollToSect('proceso')">Cómo trabajamos</li>
+          <li onclick="scrollToSect('planes')">Precios</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li onclick="toast('Legal','Documento en preparación')">Política de privacidad</li>
+          <li onclick="toast('Legal','Documento en preparación')">Aviso legal</li>
+          <li onclick="toast('Legal','Documento en preparación')">Política de cookies</li>
+          <li onclick="toast('Legal','Documento en preparación')">Condiciones de servicio</li>
+          <li onclick="toast('Legal','Cumplimiento RGPD verificado')">RGPD &amp; Privacidad</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 CyberGuard PYMES S.L. · Todos los derechos reservados · Madrid, España</span>
+      <div class="footer-badges">
+        <span class="fb">RGPD</span>
+        <span class="fb">ISO 27001</span>
+        <span class="fb">NIS2</span>
+        <span class="fb">Kit Digital Partner</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ── SCRIPTS ────────────────────────────────────────────────────── -->
+<script>
+// ── CURSOR ──────────────────────────────────────────────────────
+const cursor = document.getElementById('cursor');
+const ring   = document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; cursor.style.left=mx+'px'; cursor.style.top=my+'px'; });
+(function animRing(){ rx+=(mx-rx)*.12; ry+=(my-ry)*.12; ring.style.left=rx+'px'; ring.style.top=ry+'px'; requestAnimationFrame(animRing); })();
+document.querySelectorAll('a,button,.btn,.plan-btn,.nav-link,.svc-card,.team-card,.soc-btn').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{ ring.style.width='54px'; ring.style.height='54px'; ring.style.borderColor='rgba(192,57,43,0.7)'; });
+  el.addEventListener('mouseleave',()=>{ ring.style.width='36px'; ring.style.height='36px'; ring.style.borderColor='rgba(231,76,60,0.5)'; });
+});
+
+// ── SCROLL PROGRESS ──────────────────────────────────────────────
+const prog = document.getElementById('scrollProg');
+window.addEventListener('scroll', ()=>{
+  const pct = (window.scrollY/(document.body.scrollHeight-window.innerHeight))*100;
+  prog.style.width = pct + '%';
+});
+
+// ── NAV SCROLL BEHAVIOUR ─────────────────────────────────────────
+const nav = document.getElementById('mainNav');
+window.addEventListener('scroll', ()=>{ nav.classList.toggle('scrolled', window.scrollY > 40); });
+
+// ── ACTIVE NAV ───────────────────────────────────────────────────
+const sections = ['hero','sobre','servicios','planes','equipo','dafo','contacto'];
+const navLinks = document.querySelectorAll('.nav-link');
+window.addEventListener('scroll', ()=>{
+  let current = 'hero';
+  sections.forEach(id=>{
+    const el = document.getElementById(id);
+    if(el && window.scrollY >= el.offsetTop - 120) current = id;
+  });
+  navLinks.forEach(l=>{ l.classList.toggle('active', l.dataset.section === current); });
+});
+navLinks.forEach(l=>{
+  l.addEventListener('click', ()=>{ scrollToSect(l.dataset.section); });
+});
+
+// ── MOBILE NAV ───────────────────────────────────────────────────
+const toggle = document.getElementById('mobileToggle');
+const mob    = document.getElementById('navMobile');
+toggle.addEventListener('click', ()=>{ mob.classList.toggle('open'); toggle.textContent = mob.classList.contains('open') ? '✕' : '☰'; });
+
+function navGo(id){ scrollToSect(id); mob.classList.remove('open'); toggle.textContent = '☰'; }
+function scrollToSect(id){ const el = document.getElementById(id); if(el) el.scrollIntoView({behavior:'smooth'}); }
+
+// ── TYPED HERO ────────────────────────────────────────────────────
+const phrases = ['protegida.', 'invulnerable.', 'segura 24/7.', 'en buenas manos.'];
+let pi=0, ci=0, deleting=false;
+const typed = document.getElementById('typedText');
+function typeLoop(){
+  const phrase = phrases[pi];
+  if(!deleting){
+    typed.textContent = phrase.slice(0,++ci);
+    if(ci===phrase.length){ setTimeout(()=>{ deleting=true; }, 2200); setTimeout(typeLoop, 80); return; }
+  } else {
+    typed.textContent = phrase.slice(0,--ci);
+    if(ci===0){ deleting=false; pi=(pi+1)%phrases.length; setTimeout(typeLoop, 400); return; }
+  }
+  setTimeout(typeLoop, deleting ? 50 : 85);
+}
+typeLoop();
+
+// ── COUNTER ANIMATION ────────────────────────────────────────────
+function animCount(el, target, suffix=''){
+  const dur=2200, start=performance.now();
+  (function step(now){
+    const t=Math.min((now-start)/dur,1);
+    const ease = 1-Math.pow(1-t,4);
+    el.textContent = Math.round(ease*target).toLocaleString('es-ES') + suffix;
+    if(t<1) requestAnimationFrame(step);
+  })(start);
+}
+// hero counters
+setTimeout(()=>{ animCount(document.getElementById('cntClients'),127,'+'); animCount(document.getElementById('cntBlocked'),58420,'+'); },600);
+// stat band counters – triggered on scroll
+const statEls = document.querySelectorAll('.sb-num[data-target]');
+const statObs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ const t=+e.target.dataset.target; const s=t>=1000?'+':'%'; animCount(e.target,t,s); statObs.unobserve(e.target); } });
+},{threshold:.4});
+statEls.forEach(el=>statObs.observe(el));
+
+// ── TERMINAL ─────────────────────────────────────────────────────
+const termLines = [
+  { delay:300,  cls:'t-prompt', prompt:'➜', cmd: ' cyberguard', out: null },
+  { delay:800,  cls:'t-cmd',    prompt:null, cmd: null, out: '→ CyberGuard SOC v2.4.1 · Madrid, España' },
+  { delay:1300, cls:'t-line',   prompt:'$', cmd: ' scan --target 192.168.1.0/24', out: null },
+  { delay:2000, cls:'t-out',    prompt:null, cmd: null, out: '✓ 18 hosts activos detectados' },
+  { delay:2500, cls:'t-out',    prompt:null, cmd: null, out: '✓ 3 servicios expuestos analizados' },
+  { delay:3000, cls:'t-warn',   prompt:null, cmd: null, out: '⚠ CVE-2024-1182 · Severidad MEDIA · Puerto 8080' },
+  { delay:3600, cls:'t-line',   prompt:'$', cmd: ' block --threat CVE-2024-1182', out: null },
+  { delay:4200, cls:'t-ok',     prompt:null, cmd: null, out: '✓ Amenaza bloqueada y registrada' },
+  { delay:4800, cls:'t-line',   prompt:'$', cmd: ' status --all', out: null },
+  { delay:5300, cls:'t-ok',     prompt:null, cmd: null, out: '✓ Todos los sistemas SEGUROS ■' },
+];
+const termBody = document.getElementById('terminalBody');
+termLines.forEach((l,i)=>{
+  setTimeout(()=>{
+    const div = document.createElement('div');
+    div.className = 't-line';
+    div.style.animationDelay = '0s';
+    if(l.prompt && l.cmd){
+      div.innerHTML = `<span class="t-prompt">${l.prompt}</span><span class="t-cmd">${l.cmd}</span>`;
+    } else if(l.out){
+      div.innerHTML = `<span class="${l.cls}">${l.out}${i===termLines.length-1?'<span class="t-blink">_</span>':''}</span>`;
+    }
+    termBody.appendChild(div);
+    termBody.scrollTop = termBody.scrollHeight;
+  }, l.delay);
+});
+// restart terminal loop
+setInterval(()=>{
+  termBody.innerHTML='';
+  termLines.forEach((l,i)=>{
+    setTimeout(()=>{
+      const div = document.createElement('div');
+      div.className='t-line';
+      div.style.animationDelay='0s';
+      if(l.prompt && l.cmd) div.innerHTML=`<span class="t-prompt">${l.prompt}</span><span class="t-cmd">${l.cmd}</span>`;
+      else if(l.out) div.innerHTML=`<span class="${l.cls}">${l.out}${i===termLines.length-1?'<span class="t-blink">_</span>':''}</span>`;
+      termBody.appendChild(div);
+      termBody.scrollTop = termBody.scrollHeight;
+    }, l.delay);
+  });
+},8000);
+
+// ── BILLING TOGGLE ───────────────────────────────────────────────
+let isAnnual = false;
+const prices = {basico:149, estandar:299, premium:499};
+function toggleBilling(){
+  isAnnual = !isAnnual;
+  document.getElementById('billingToggle').classList.toggle('on', isAnnual);
+  document.getElementById('saveBadge').style.display = isAnnual ? 'inline-block' : 'none';
+  ['basico','estandar','premium'].forEach(p=>{
+    const shown = isAnnual ? Math.round(prices[p]*0.9) : prices[p];
+    document.getElementById('price-'+p).innerHTML = shown+'€<small>/mes</small>';
+    document.getElementById('period-'+p).textContent = isAnnual ? 'Facturación anual · Ahorra un 10%' : 'Facturación mensual · Sin permanencia';
+  });
+}
+
+function selectPlan(name, price){
+  const shown = isAnnual ? Math.round(price*0.9) : price;
+  toast('Plan '+name,'¡Genial! '+shown+'€/mes · Te redirigimos al proceso de contratación.');
+  setTimeout(()=>scrollToSect('contacto'), 1600);
+}
+
+// ── THREAT FEED ──────────────────────────────────────────────────
+const threats = [
+  { name:'Intento de phishing bloqueado', sev:'hi', sevLabel:'ALTA', src:'Madrid' },
+  { name:'Escaneo de puertos detectado',  sev:'md', sevLabel:'MEDIA', src:'Barcelona' },
+  { name:'Acceso SSH sospechoso',         sev:'hi', sevLabel:'ALTA', src:'Valencia' },
+  { name:'Certificado SSL caducado',      sev:'lo', sevLabel:'BAJA', src:'Sevilla' },
+  { name:'Malware en cuarentena',         sev:'hi', sevLabel:'ALTA', src:'Madrid' },
+  { name:'Contraseña comprometida',       sev:'md', sevLabel:'MEDIA', src:'Bilbao' },
+  { name:'Actualización crítica pendiente',sev:'md',sevLabel:'MEDIA', src:'Zaragoza' },
+  { name:'Acceso remoto no autorizado',   sev:'hi', sevLabel:'ALTA', src:'Madrid' },
+  { name:'Inyección SQL bloqueada',       sev:'hi', sevLabel:'ALTA', src:'Málaga' },
+  { name:'Backup completado OK',          sev:'lo', sevLabel:'OK', src:'Madrid' },
+];
+const feed = document.getElementById('threatFeed');
+const times = ['hace 1 min','hace 3 min','hace 7 min','hace 12 min','hace 18 min','hace 23 min','hace 31 min','hace 45 min','hace 1 h','hace 2 h'];
+function buildFeed(){
+  const shuffled = [...threats].sort(()=>Math.random()-.5).slice(0,8);
+  feed.innerHTML='';
+  shuffled.forEach((t,i)=>{
+    const div=document.createElement('div');
+    div.className='tf-item';
+    div.innerHTML=`<span class="tf-sev sev-${t.sev}">${t.sevLabel}</span><span class="tf-name">${t.name} · <em style="color:var(--muted)">${t.src}</em></span><span class="tf-time">${times[i]}</span>`;
+    div.style.animationDelay = (i*.06)+'s';
+    feed.appendChild(div);
+  });
+}
+buildFeed();
+setInterval(()=>{
+  // Add one new item at top
+  const t=threats[Math.floor(Math.random()*threats.length)];
+  const div=document.createElement('div');
+  div.className='tf-item';
+  div.innerHTML=`<span class="tf-sev sev-${t.sev}">${t.sevLabel}</span><span class="tf-name">${t.name} · <em style="color:var(--muted)">${t.src}</em></span><span class="tf-time">ahora</span>`;
+  feed.insertBefore(div, feed.firstChild);
+  if(feed.children.length > 10) feed.removeChild(feed.lastChild);
+}, 4500);
+
+// ── FADE IN ON SCROLL ─────────────────────────────────────────────
+const fadeObs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); fadeObs.unobserve(e.target); } });
+},{threshold:.12});
+document.querySelectorAll('.fade-in').forEach(el=>fadeObs.observe(el));
+
+// ── TOAST ─────────────────────────────────────────────────────────
+const toastEl = document.getElementById('toast');
+let toastTimer;
+function toast(title, msg){
+  clearTimeout(toastTimer);
+  document.getElementById('toastTitle').textContent = title;
+  document.getElementById('toastMsg').textContent = msg;
+  toastEl.classList.add('show');
+  toastTimer = setTimeout(()=>toastEl.classList.remove('show'), 3500);
+}
+
+// ── FORM ──────────────────────────────────────────────────────────
+function submitForm(){
+  const name = document.getElementById('f-name').value.trim();
+  const email = document.getElementById('f-email').value.trim();
+  const company = document.getElementById('f-company').value.trim();
+  const size = document.getElementById('f-size').value;
+  if(!name || !email || !company || !size){
+    toast('Campos incompletos','Por favor rellena todos los campos obligatorios (*)');
+    return;
+  }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+    toast('Email inválido','Introduce un email corporativo válido');
+    return;
+  }
+  document.getElementById('formMsg').style.display = 'block';
+  toast('¡Solicitud enviada! ✓','Nos pondremos en contacto contigo en menos de 24 horas.');
+  setTimeout(()=>{ document.getElementById('f-name').value=''; document.getElementById('f-email').value=''; document.getElementById('f-company').value=''; document.getElementById('f-phone').value=''; document.getElementById('f-size').value=''; document.getElementById('f-msg').value=''; }, 400);
+}
+
+// ── KEYBOARD NAV ─────────────────────────────────────────────────
+document.addEventListener('keydown', e=>{
+  if(e.key==='Escape') mob.classList.remove('open');
+});
+
+// ── RIPPLE on buttons ────────────────────────────────────────────
+document.querySelectorAll('.btn, .plan-btn').forEach(btn=>{
+  btn.addEventListener('click', function(e){
+    const circle = document.createElement('span');
+    const d = Math.max(this.clientWidth, this.clientHeight);
+    const rect = this.getBoundingClientRect();
+    circle.style.cssText = `position:absolute;width:${d}px;height:${d}px;left:${e.clientX-rect.left-d/2}px;top:${e.clientY-rect.top-d/2}px;background:rgba(255,255,255,0.15);border-radius:50%;transform:scale(0);animation:ripple .5s linear;pointer-events:none`;
+    this.style.position='relative'; this.style.overflow='hidden';
+    this.appendChild(circle);
+    setTimeout(()=>circle.remove(), 500);
+  });
+});
+const rippleStyle = document.createElement('style');
+rippleStyle.textContent='@keyframes ripple{to{transform:scale(3);opacity:0}}';
+document.head.appendChild(rippleStyle);
+
+console.log('%c🛡 CyberGuard PYMES S.L.', 'color:#C0392B;font-size:20px;font-weight:bold;');
+console.log('%c¿Eres programador? Estamos contratando. Escríbenos: hola@cyberguardpymes.es', 'color:#888;font-size:13px;');
+</script>
+</body>
+</html>
